@@ -1,0 +1,15 @@
+{
+  "schema": "stone.detached-guide.v1",
+  "orderId": "MV-1563-ced2e3b6",
+  "enc": {
+    "alg": "AES-GCM",
+    "nonce": "cZXf1YK3\u002BNQKKUld",
+    "tag": "d1FfysGjVXGxwhQoYVOczg==",
+    "ciphertext": "MRVseIMXM/tzAdxlM5vdLnnkDklu2bqo\u002BgKnnpezkU6pSAxY6l6ocAQz3e4B1d3lz6XMyPQpM3QeKH5hx7HWOzhMdtYJymAJlZP8XV0iS6SW6cgjISsGSw60ldj87ze0J35C7ZxE8/eLJOvYLShZY/xzLtXskSGvBEGHK9XkD\u002BI1Ueg5rpVwBOCg7IudGHxQQduQfjvXkLBKV0QUu9dUQI3bL9B13KBRXvICdXt2T4pvonmfbHwQ58Bu1IjOWSHhz4GYFxqS1tG1yfhevVtL9gO8lZdY2RbUJAVMikJW/3tOb2MsRx1j8zTXPjevEtvuyNWl2iKfgLtxxTXXMfGOHZmIXAXJMr1aW6/4MjnQz464HbPlKYWkk2bkd/5FI7Sspy7/\u002Bc/cs6kwXf5hYW5She4Okfp6vVP7aXRqIAyQea8qcIpPot3Yb1vl\u002BC4610uDy12gIwe5yeGk674\u002BFZTT\u002BFY7bmChk6UZqkSQ1akY2Fym5D2OSBqfPFNI6S3ej1QIw\u002Bt9J8tBctKQSUnl0S0XmgvO\u002B5yyZI8X7abXkiUDvKmWQZfI8tPXW7WMR/4sE5csYZjlWNWaubUk5iW\u002BjKGugPWNrYH5iYnsAwcWPrUBinKwBgKP1r2VZQ=="
+  },
+  "control": {
+    "requiresUnlockToken": true,
+    "note": "Unlock token is issued only by the local control plane (email/CTA). External hosts cannot synthesize plaintext alone."
+  },
+  "updatedUtc": "2026-11-29T06:49:03.3373167Z"
+}
