@@ -488,6 +488,66 @@
         b.classList.toggle("active", b.getAttribute("data-tab") === name);
       });
       try { history.replaceState(null, "", "#" + name); } catch (e) {}
+      if (name === "templates" && apiBase) loadTemplates();
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function riskBadge(level) {
+      var lv = (level || "medium").toLowerCase();
+      var color = lv === "high" ? "#c0392b" : (lv === "medium" ? "#b9770e" : "#1e8449");
+      return ' <span style="font-size:.7rem;border:1px solid ' + color + ';color:' + color +
+        ';border-radius:8px;padding:0 6px">' + esc(lv) + "</span>";
+    }
+
+    function loadTemplates() {
+      var st = document.getElementById("tplStatus");
+      if (!st) return;
+      st.textContent = lang === "zh" ? "加载模板库…" : "loading template library…";
+      Promise.all([
+        fetch(apiUrl("/api/public/metaverse-templates/library?pageSize=100"), { credentials: "omit" })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (j) { return unwrapApiPayload(j); }),
+        fetch(apiUrl("/api/public/metaverse-templates/asset-kinds"), { credentials: "omit" })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (j) { return unwrapApiPayload(j); })
+      ]).then(function (res) {
+        var lib = res[0] || {};
+        var kinds = res[1] || {};
+        var rn = lib.riskNotice || kinds.riskNotice || {};
+        document.getElementById("tplRiskNotice").textContent =
+          (lang === "zh" ? (rn.zh || "") : (rn.en || ""));
+
+        var scenes = lib.sceneTemplates || [];
+        document.getElementById("tplScenes").innerHTML = scenes.map(function (t) {
+          return '<div style="border:1px solid #2a3550;border-radius:8px;padding:8px 10px;margin:6px 0">' +
+            "<b>" + esc(t.name) + "</b>" +
+            '<div class="note">' + esc(t.description || "") + "</div>" +
+            '<div class="note">' + esc((t.tags || []).join(" · ")) + "</div></div>";
+        }).join("") || '<div class="note">' + (lang === "zh" ? "(暂无)" : "(none)") + "</div>";
+
+        var assets = lib.assetTemplates || [];
+        var groups = {};
+        assets.forEach(function (t) { (groups[t.category] = groups[t.category] || []).push(t); });
+        document.getElementById("tplAssets").innerHTML = Object.keys(groups).sort().map(function (cat) {
+          return '<div style="margin:8px 0"><b>' + esc(cat) + "</b>" +
+            groups[cat].map(function (t) {
+              return '<div style="border:1px solid #2a3550;border-radius:8px;padding:8px 10px;margin:6px 0">' +
+                "<b>" + esc(t.name) + "</b>" + riskBadge(t.riskLevel) +
+                '<div class="note">' + esc(t.description || "") + "</div>" +
+                '<div class="note">issue: /api/economy/issue-asset kind=' + esc(t.assetKind || "") + "</div></div>";
+            }).join("") + "</div>";
+        }).join("");
+
+        st.textContent = (lang === "zh" ? "已加载 " : "loaded ") +
+          scenes.length + " scene / " + assets.length + " asset templates · " +
+          (kinds.kinds || []).length + " asset kinds";
+      }).catch(function () {
+        st.textContent = lang === "zh" ? "模板库不可达" : "template library unreachable";
+      });
     }
 
     document.querySelectorAll(".app-nav button").forEach(function (btn) {
@@ -1090,7 +1150,7 @@
 
     setStudioButtons();
     var initialTab = (location.hash || "").replace(/^#/, "") || (params.get("orderId") ? "accept" : "home");
-    if (["home", "create", "tools", "accept", "status"].indexOf(initialTab) < 0) initialTab = "home";
+    if (["home", "create", "tools", "templates", "accept", "status"].indexOf(initialTab) < 0) initialTab = "home";
     showTab(initialTab);
 
     resolveApiBase().then(function () {
