@@ -179,12 +179,24 @@
         </div>
         <p class="note" style="margin-top:12px" data-i18n="statusNote">Detached public surface. Local control plane holds tokens and Settled recognition.</p>
       </section>
+
+      <section class="app-panel" data-panel="templates" hidden>
+        <h2 data-i18n="templatesTitle">Space &amp; asset templates</h2>
+        <p class="note" data-i18n="templatesBody">Metadata-only templates for building your personal metaverse space: communication, social, display, trading, rules management, game world, memory home. Asset content stays on your own device — the platform stores only minimal metadata + chain provenance unless you buy a time-limited hosting lease.</p>
+        <p class="note" id="tplRiskNotice" style="margin:8px 0"></p>
+        <h3 style="margin:10px 0 4px;font-size:.95rem" data-i18n="templatesScenes">Scene templates</h3>
+        <div id="tplScenes"></div>
+        <h3 style="margin:12px 0 4px;font-size:.95rem" data-i18n="templatesAssets">Asset templates (by category)</h3>
+        <div id="tplAssets"></div>
+        <p class="note" id="tplStatus" style="margin-top:8px"></p>
+      </section>
     </main>
 
     <nav class="app-nav" aria-label="Terminal">
       <button type="button" class="active" data-tab="home"><span class="nav-ico">⌂</span><span data-i18n="navHome">Home</span></button>
       <button type="button" data-tab="create"><span class="nav-ico">✦</span><span data-i18n="navCreate">Create</span></button>
       <button type="button" data-tab="tools"><span class="nav-ico">◇</span><span data-i18n="navTools">Tools</span></button>
+      <button type="button" data-tab="templates"><span class="nav-ico">▦</span><span data-i18n="navTemplates">Templates</span></button>
       <button type="button" data-tab="accept"><span class="nav-ico">✓</span><span data-i18n="navAccept">Accept</span></button>
       <button type="button" data-tab="status"><span class="nav-ico">◎</span><span data-i18n="navStatus">Status</span></button>
     </nav>
@@ -217,6 +229,11 @@
         kindToken: "Utility token / currency-like",
         kindMedia: "Media pack",
         kindScene: "Scene good",
+        navTemplates: "Templates",
+        templatesTitle: "Space & asset templates",
+        templatesBody: "Metadata-only templates for building your personal metaverse space: communication, social, display, trading, rules management, game world, memory home. Asset content stays on your own device — the platform stores only minimal metadata + chain provenance unless you buy a time-limited hosting lease.",
+        templatesScenes: "Scene templates",
+        templatesAssets: "Asset templates (by category)",
         assetSymbolLabel: "Symbol",
         assetDescLabel: "Description",
         assetDescPh: "What buyers receive in your space / on the market",
@@ -298,6 +315,11 @@
         kindToken: "效用代币 / 类货币",
         kindMedia: "媒体包",
         kindScene: "场景商品",
+        navTemplates: "模板库",
+        templatesTitle: "空间与资产模板",
+        templatesBody: "仅元数据的模板库，用于搭建你的个人元宇宙空间：通信、社交、展示、交易、规则管理、游戏世界、记忆之家。资产内容保留在你自己的设备上——平台只保存最小元数据 + 链上凭证，除非你购买限时托管租约。",
+        templatesScenes: "场景模板",
+        templatesAssets: "资产模板（按类别）",
         assetSymbolLabel: "代号",
         assetDescLabel: "描述",
         assetDescPh: "买家在你的空间 / 市场上获得什么",
