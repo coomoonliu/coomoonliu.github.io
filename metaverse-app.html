@@ -186,6 +186,8 @@
         <p class="note" id="tplRiskNotice" style="margin:8px 0"></p>
         <h3 style="margin:10px 0 4px;font-size:.95rem" data-i18n="templatesScenes">Scene templates</h3>
         <div id="tplScenes"></div>
+        <h3 style="margin:12px 0 4px;font-size:.95rem" data-i18n="templatesVenues">Executable secondary platforms</h3>
+        <div id="tplVenues"></div>
         <h3 style="margin:12px 0 4px;font-size:.95rem" data-i18n="templatesAssets">Asset templates (by category)</h3>
         <div id="tplAssets"></div>
         <p class="note" id="tplStatus" style="margin-top:8px"></p>
@@ -233,6 +235,7 @@
         templatesTitle: "Space & asset templates",
         templatesBody: "Metadata-only templates for building your personal metaverse space: communication, social, display, trading, rules management, game world, memory home. Asset content stays on your own device — the platform stores only minimal metadata + chain provenance unless you buy a time-limited hosting lease.",
         templatesScenes: "Scene templates",
+        templatesVenues: "Executable secondary platforms",
         templatesAssets: "Asset templates (by category)",
         assetSymbolLabel: "Symbol",
         assetDescLabel: "Description",
@@ -319,6 +322,7 @@
         templatesTitle: "空间与资产模板",
         templatesBody: "仅元数据的模板库，用于搭建你的个人元宇宙空间：通信、社交、展示、交易、规则管理、游戏世界、记忆之家。资产内容保留在你自己的设备上——平台只保存最小元数据 + 链上凭证，除非你购买限时托管租约。",
         templatesScenes: "场景模板",
+        templatesVenues: "可执行的次级平台工具",
         templatesAssets: "资产模板（按类别）",
         assetSymbolLabel: "代号",
         assetDescLabel: "描述",
@@ -513,11 +517,15 @@
           .then(function (j) { return unwrapApiPayload(j); }),
         fetch(apiUrl("/api/public/metaverse-templates/asset-kinds"), { credentials: "omit" })
           .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (j) { return unwrapApiPayload(j); }),
+        fetch(apiUrl("/api/public/metaverse-templates/venue-kinds"), { credentials: "omit" })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
           .then(function (j) { return unwrapApiPayload(j); })
       ]).then(function (res) {
         var lib = res[0] || {};
         var kinds = res[1] || {};
-        var rn = lib.riskNotice || kinds.riskNotice || {};
+        var venues = res[2] || {};
+        var rn = lib.riskNotice || kinds.riskNotice || venues.riskNotice || {};
         document.getElementById("tplRiskNotice").textContent =
           (lang === "zh" ? (rn.zh || "") : (rn.en || ""));
 
@@ -527,6 +535,14 @@
             "<b>" + esc(t.name) + "</b>" +
             '<div class="note">' + esc(t.description || "") + "</div>" +
             '<div class="note">' + esc((t.tags || []).join(" · ")) + "</div></div>";
+        }).join("") || '<div class="note">' + (lang === "zh" ? "(暂无)" : "(none)") + "</div>";
+
+        document.getElementById("tplVenues").innerHTML = (venues.kinds || []).map(function (v) {
+          return '<div style="border:1px solid #38547a;border-radius:8px;padding:8px 10px;margin:6px 0">' +
+            "<b>" + esc(lang === "zh" ? v.zhName : v.enName) + "</b>" +
+            '<div class="note">' + esc(lang === "zh" ? v.zhDescription : v.enDescription) + "</div>" +
+            '<div class="note">create: POST /api/metaverse-venues · venueKind=' + esc(v.venueKind) +
+            " · quote=" + esc((v.quoteAssets || []).join(",")) + " · feeBps=" + esc(v.defaultFeeBps) + "</div></div>";
         }).join("") || '<div class="note">' + (lang === "zh" ? "(暂无)" : "(none)") + "</div>";
 
         var assets = lib.assetTemplates || [];
@@ -544,7 +560,7 @@
 
         st.textContent = (lang === "zh" ? "已加载 " : "loaded ") +
           scenes.length + " scene / " + assets.length + " asset templates · " +
-          (kinds.kinds || []).length + " asset kinds";
+          (kinds.kinds || []).length + " asset kinds · " + (venues.kinds || []).length + " venue kinds";
       }).catch(function () {
         st.textContent = lang === "zh" ? "模板库不可达" : "template library unreachable";
       });
